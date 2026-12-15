@@ -2,6 +2,10 @@
 
 Prototipo académico del caso integrador, parte 3. Procesa una imagen y una secuencia sintéticas con los modelos CNN y LSTM recuperados del Núcleo 2. Sus etiquetas y dos alertas se incorporan al sistema experto del Núcleo 3 para devolver una recomendación explicable. No se entrenan modelos al iniciar el servicio.
 
+**Servicio publicado:** https://ia-industrial-n4.onrender.com  
+**Salud:** https://ia-industrial-n4.onrender.com/salud  
+**Documentación interactiva:** https://ia-industrial-n4.onrender.com/docs
+
 ## Arquitectura
 
 ```mermaid
@@ -51,7 +55,7 @@ Se conserva `None`/`null` como información desconocida y `false` como ausencia 
 El ejemplo completo y ejecutable está en `solicitud_prueba.json`:
 
 ```bash
-curl -X POST https://TU-SERVICIO.onrender.com/predecir \
+curl -X POST https://ia-industrial-n4.onrender.com/predecir \
   -H 'Content-Type: application/json' \
   --data-binary @solicitud_prueba.json
 ```
@@ -84,6 +88,12 @@ El plan gratuito puede suspenderse por inactividad y demorar al reactivarse. El 
 ## Pruebas de calidad
 
 `probar_nube(url, referencia_local)` ejecuta disponibilidad, funcionamiento, coherencia Colab-nube, dos escenarios adicionales, cinco entradas inválidas, tres repeticiones y cinco mediciones de latencia. Son siete tipos de prueba y ocho filas por los dos escenarios P4. Las expectativas se registran antes de cada consulta. Las mediciones remotas incluyen Internet; las pruebas locales con TestClient no lo incluyen. Objetivo educativo de latencia: media caliente ≤ 5 s. Un fallo se registra como tal.
+
+## Verificación del despliegue
+
+Render Free, Ohio, 0,1 CPU y 512 MB RAM. El primer despliegue alcanzó estado operativo el 14 de diciembre de 2026 a las 21:56:56 GMT-5. La API utiliza el commit e9d63af9a89f9f61ee580c98c93885526270429e; el cliente de pruebas actualizado se conserva en 5a8f1b2122459f3abd45bdf10a42bf383acf03c9.
+
+La ejecución final desde Colab (15 de diciembre de 2026, 02:59:39 UTC) cumplió las ocho filas de los siete tipos P1-P7. Cinco solicitudes posteriores al calentamiento: media 0,2618 s, mínimo 0,2062 s y máximo 0,3862 s. Estos tiempos incluyen Internet y describen esa ejecución; no son un compromiso de latencia permanente. Las etiquetas y la recomendación coincidieron entre Colab y Render. Cinco entradas inválidas recibieron 422 sin recomendación.
 
 ## Versiones y procedencia
 
