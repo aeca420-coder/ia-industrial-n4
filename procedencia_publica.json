@@ -1,0 +1,53 @@
+{
+  "fecha_exportacion_utc": "2026-12-15T02:20:38.936709+00:00",
+  "python": "3.13.18",
+  "tensorflow": "2.21.0",
+  "seleccion_original": {
+    "CNN": "CNN inicial, 16 filtros",
+    "LSTM": "LSTM inicial, 16 unidades"
+  },
+  "criterio_original": "Mayor F1 de validación; empate: menor pérdida; después menor número de parámetros",
+  "verificacion_serializacion": [
+    {
+      "archivo": "cnn_seleccionada.keras",
+      "entrada": [
+        32,
+        32,
+        1
+      ],
+      "parametros": 65729,
+      "error_maximo_serializacion": 0.0
+    },
+    {
+      "archivo": "lstm_seleccionada.keras",
+      "entrada": [
+        10,
+        3
+      ],
+      "parametros": 1297,
+      "error_maximo_serializacion": 0.0
+    }
+  ],
+  "archivos": {
+    "reglas_mejoradas.json": {
+      "bytes": 3232,
+      "sha256": "dbbb75d3a3fee3b7e836719bd8251851d21cc8369463e752ee37e09590002f27"
+    },
+    "cnn_seleccionada.keras": {
+      "bytes": 818984,
+      "sha256": "0053de5e373e43070fabe710d52e1d876e0d6f589d16c900479a8e728189e542"
+    },
+    "metricas_prueba.json": {
+      "bytes": 861,
+      "sha256": "fba8d46fbab3bd3d086c3d6a046cdba3fe588e1dee05304a485fc40678f3a99b"
+    },
+    "comparacion_configuraciones.json": {
+      "bytes": 1499,
+      "sha256": "e00491e67a4c81b923562391a748861426799a45385b6bac37768d5631d71740"
+    },
+    "lstm_seleccionada.keras": {
+      "bytes": 39900,
+      "sha256": "4d7014024adf7022f015051aa147efc7429b00131b1dfcec0cece57eddf5c603"
+    }
+  }
+}

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "R01",
+    "condiciones": [
+      [
+        "cnn_resultado",
+        "Posible anomalía"
+      ],
+      [
+        "lstm_resultado",
+        "Posible anomalía"
+      ]
+    ],
+    "conclusion": "coincidencia_anomala",
+    "prioridad": 70,
+    "grupo": null
+  },
+  {
+    "id": "R02",
+    "condiciones": [
+      [
+        "coincidencia_anomala",
+        true
+      ],
+      [
+        "alerta_temperatura",
+        true
+      ],
+      [
+        "alerta_vibracion",
+        true
+      ]
+    ],
+    "conclusion": "revision_prioritaria",
+    "prioridad": 90,
+    "grupo": "ruta_principal"
+  },
+  {
+    "id": "R03",
+    "condiciones": [
+      [
+        "alerta_temperatura",
+        true
+      ],
+      [
+        "alerta_vibracion",
+        true
+      ]
+    ],
+    "conclusion": "alerta_multiple",
+    "prioridad": 70,
+    "grupo": null
+  },
+  {
+    "id": "R04",
+    "condiciones": [
+      [
+        "alerta_multiple",
+        true
+      ]
+    ],
+    "conclusion": "revision_prioritaria",
+    "prioridad": 85,
+    "grupo": "ruta_principal"
+  },
+  {
+    "id": "R05",
+    "condiciones": [
+      [
+        "alerta_temperatura",
+        true
+      ],
+      [
+        "alerta_vibracion",
+        false
+      ]
+    ],
+    "conclusion": "revision_temperatura",
+    "prioridad": 60,
+    "grupo": "ruta_principal"
+  },
+  {
+    "id": "R06",
+    "condiciones": [
+      [
+        "alerta_temperatura",
+        false
+      ],
+      [
+        "alerta_vibracion",
+        true
+      ]
+    ],
+    "conclusion": "revision_vibracion",
+    "prioridad": 60,
+    "grupo": "ruta_principal"
+  },
+  {
+    "id": "R07",
+    "condiciones": [
+      [
+        "datos_incompletos",
+        true
+      ]
+    ],
+    "conclusion": "completar_informacion",
+    "prioridad": 100,
+    "grupo": "ruta_principal"
+  },
+  {
+    "id": "R08",
+    "condiciones": [
+      [
+        "cnn_resultado",
+        "Normal"
+      ],
+      [
+        "lstm_resultado",
+        "Posible anomalía"
+      ]
+    ],
+    "conclusion": "discrepancia",
+    "prioridad": 80,
+    "grupo": null
+  },
+  {
+    "id": "R09",
+    "condiciones": [
+      [
+        "cnn_resultado",
+        "Posible anomalía"
+      ],
+      [
+        "lstm_resultado",
+        "Normal"
+      ]
+    ],
+    "conclusion": "discrepancia",
+    "prioridad": 80,
+    "grupo": null
+  },
+  {
+    "id": "R10",
+    "condiciones": [
+      [
+        "discrepancia",
+        true
+      ]
+    ],
+    "conclusion": "contrastar_fuentes",
+    "prioridad": 95,
+    "grupo": "ruta_principal"
+  },
+  {
+    "id": "R11",
+    "condiciones": [
+      [
+        "cnn_resultado",
+        "Normal"
+      ],
+      [
+        "lstm_resultado",
+        "Normal"
+      ]
+    ],
+    "conclusion": "coincidencia_normal",
+    "prioridad": 30,
+    "grupo": null
+  },
+  {
+    "id": "R12",
+    "condiciones": [
+      [
+        "coincidencia_normal",
+        true
+      ],
+      [
+        "datos_incompletos",
+        false
+      ]
+    ],
+    "conclusion": "seguimiento_rutinario",
+    "prioridad": 10,
+    "grupo": "ruta_principal"
+  },
+  {
+    "id": "R13",
+    "condiciones": [
+      [
+        "coincidencia_anomala",
+        true
+      ]
+    ],
+    "conclusion": "revisar_evidencia_neuronal",
+    "prioridad": 50,
+    "grupo": "ruta_principal"
+  }
+]

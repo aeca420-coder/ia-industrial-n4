@@ -1,0 +1,59 @@
+[
+  {
+    "modelo": "DNN referencia",
+    "conjunto": "prueba",
+    "exactitud": 1.0,
+    "precision": 1.0,
+    "sensibilidad": 1.0,
+    "f1": 1.0,
+    "parametros": 67713,
+    "matriz_confusion": [
+      [
+        18,
+        0
+      ],
+      [
+        0,
+        18
+      ]
+    ]
+  },
+  {
+    "modelo": "CNN seleccionada",
+    "conjunto": "prueba",
+    "exactitud": 1.0,
+    "precision": 1.0,
+    "sensibilidad": 1.0,
+    "f1": 1.0,
+    "parametros": 65729,
+    "matriz_confusion": [
+      [
+        18,
+        0
+      ],
+      [
+        0,
+        18
+      ]
+    ]
+  },
+  {
+    "modelo": "LSTM seleccionada",
+    "conjunto": "prueba",
+    "exactitud": 1.0,
+    "precision": 1.0,
+    "sensibilidad": 1.0,
+    "f1": 1.0,
+    "parametros": 1297,
+    "matriz_confusion": [
+      [
+        18,
+        0
+      ],
+      [
+        0,
+        18
+      ]
+    ]
+  }
+]

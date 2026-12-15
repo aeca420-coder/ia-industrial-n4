@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.pytest_cache/
+evidencias_locales.json
+evidencias_nube.json
+procedencia_componentes.json

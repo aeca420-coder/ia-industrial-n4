@@ -1,0 +1,86 @@
+[
+  {
+    "configuracion": "CNN inicial",
+    "conjunto": "validacion",
+    "seleccion_original": true,
+    "exactitud": 1.0,
+    "precision": 1.0,
+    "sensibilidad": 1.0,
+    "f1": 1.0,
+    "parametros": 65729,
+    "matriz_confusion": [
+      [
+        18,
+        0
+      ],
+      [
+        0,
+        18
+      ]
+    ],
+    "perdida_validacion": 0.0014981882413849235
+  },
+  {
+    "configuracion": "CNN ajustada",
+    "conjunto": "validacion",
+    "seleccion_original": false,
+    "exactitud": 1.0,
+    "precision": 1.0,
+    "sensibilidad": 1.0,
+    "f1": 1.0,
+    "parametros": 32881,
+    "matriz_confusion": [
+      [
+        18,
+        0
+      ],
+      [
+        0,
+        18
+      ]
+    ],
+    "perdida_validacion": 0.0067260125651955605
+  },
+  {
+    "configuracion": "LSTM inicial",
+    "conjunto": "validacion",
+    "seleccion_original": true,
+    "exactitud": 1.0,
+    "precision": 1.0,
+    "sensibilidad": 1.0,
+    "f1": 1.0,
+    "parametros": 1297,
+    "matriz_confusion": [
+      [
+        18,
+        0
+      ],
+      [
+        0,
+        18
+      ]
+    ],
+    "perdida_validacion": 0.016535041853785515
+  },
+  {
+    "configuracion": "LSTM ajustada",
+    "conjunto": "validacion",
+    "seleccion_original": false,
+    "exactitud": 1.0,
+    "precision": 1.0,
+    "sensibilidad": 1.0,
+    "f1": 1.0,
+    "parametros": 393,
+    "matriz_confusion": [
+      [
+        18,
+        0
+      ],
+      [
+        0,
+        18
+      ]
+    ],
+    "perdida_validacion": 0.018408020958304405
+  }
+]
