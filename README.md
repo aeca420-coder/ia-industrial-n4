@@ -62,6 +62,39 @@ curl -X POST https://ia-industrial-n4.onrender.com/predecir \
 
 La respuesta incluye `clasificacion_cnn`, `clasificacion_lstm`, `puntuaciones`, `hechos`, `reglas_aplicadas`, `recomendacion`, `descripcion`, `explicacion`, `conflicto`, `reglas_no_evaluables` y `validacion`. Para dos etiquetas de posible anomalía y ambas alertas presentes, R01 y R02 respaldan `revision_prioritaria`. Los valores numéricos se obtienen del modelo al ejecutar; no se fijan como respuestas simuladas en la API.
 
+### Ejemplo de respuesta HTTP 200
+
+Fragmento de la respuesta realmente observada con `solicitud_prueba.json` durante la verificación local. La respuesta completa también contiene los hechos, las reglas aplicadas, el conflicto resuelto y las reglas no evaluables.
+
+```json
+{
+  "clasificacion_cnn": "Posible anomalía",
+  "clasificacion_lstm": "Posible anomalía",
+  "puntuaciones": {
+    "cnn": 0.9981805682182312,
+    "lstm": 0.9913192391395569
+  },
+  "recomendacion": "revision_prioritaria",
+  "descripcion": "Priorizar una revisión humana de las evidencias del escenario.",
+  "explicacion": [
+    "revision_prioritaria por R02",
+    "  Condición: coincidencia_anomala = True",
+    "  coincidencia_anomala por R01",
+    "    Condición: cnn_resultado = 'Posible anomalía'",
+    "    cnn_resultado = 'Posible anomalía' (hecho de entrada)",
+    "    Condición: lstm_resultado = 'Posible anomalía'",
+    "    lstm_resultado = 'Posible anomalía' (hecho de entrada)",
+    "  Condición: alerta_temperatura = True",
+    "  alerta_temperatura = True (hecho de entrada)",
+    "  Condición: alerta_vibracion = True",
+    "  alerta_vibracion = True (hecho de entrada)"
+  ],
+  "validacion": "Pendiente de validación técnica humana; datos sintéticos independientes."
+}
+```
+
+Las puntuaciones corresponden a esa entrada sintética; no son riesgos físicos calibrados. Una entrada con dimensiones incorrectas produce HTTP 422 y un objeto `detail`, sin recomendación.
+
 ## Preparar y probar en Colab
 
 Ejecutar la plantilla completada del N4. Antes de publicar, `probar_local()` comprueba /salud, predicción real y HTTP 422 para dimensiones incorrectas. La función guarda `evidencias_locales.json`. No confundir `test_contrato.py`, que usa dobles explícitos, con estas pruebas de TensorFlow.
