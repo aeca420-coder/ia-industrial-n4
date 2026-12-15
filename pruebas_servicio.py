@@ -38,7 +38,7 @@ def probar_local(destino='evidencias_locales.json'):
         assert pred.status_code==200
         resultado=pred.json()
         assert resultado['recomendacion'] and resultado['reglas_aplicadas']
-        # Comprobación independiente de las salidas neuronales frente al endpoint.
+        # Comprobaci�n independiente de las salidas neuronales frente al endpoint.
         pc,pl=app.state.predictores.predecir(np.array(solicitud['imagen'],dtype=np.float32),
                                           np.array(solicitud['secuencia'],dtype=np.float32))
         assert resultado['puntuaciones']=={'cnn':pc,'lstm':pl}
@@ -75,15 +75,21 @@ def probar_nube(url,referencia_local,destino='evidencias_nube.json'):
     salud=r.json()
     registrar('P1. Disponibilidad','RF-01','HTTP 200 y modelos cargados',
               {'http':r.status_code,**salud},r.status_code==200 and salud.get('modelos')=='Cargados')
-    print('P2 esperado: HTTP 200, etiquetas, hechos, reglas, recomendación y explicación.')
+    print('P2 esperado: HTTP 200, etiquetas, hechos, reglas, recomendaci�n y explicaci�n.')
     r=cliente.post(url+'/predecir',json=solicitud,timeout=180)
     r.raise_for_status()
     resultado=r.json()
     claves={'clasificacion_cnn','clasificacion_lstm','hechos','reglas_aplicadas','recomendacion','explicacion'}
-    registrar('P2. Funcionamiento','RF-02, RNF-01','Respuesta completa y recomendación trazable',
+    registrar('P2. Funcionamiento','RF-02, RNF-01','Respuesta completa y recomendaci�n trazable',
               resultado,claves<=resultado.keys() and bool(resultado.get('explicacion')))
-    registrar('P3. Coherencia local-nube','RF-02',firma(referencia_local['resultado']),
-              firma(resultado),firma(resultado)==firma(referencia_local['resultado']))
+    # P3 del caso exige igualdad de etiquetas y recomendaci�n. No requiere igualdad
+    # binaria de flotantes entre hardware distinto; se conservan las puntuaciones
+    # completas en P2 para inspecci�n independiente.
+    campos_p3=('clasificacion_cnn','clasificacion_lstm','recomendacion')
+    esperado_p3={k:referencia_local['resultado'][k] for k in campos_p3}
+    obtenido_p3={k:resultado[k] for k in campos_p3}
+    registrar('P3. Coherencia local-nube','RF-02',esperado_p3,
+              obtenido_p3,obtenido_p3==esperado_p3)
     reglas=cargar_reglas(BASE/'reglas_mejoradas.json')
     for nombre,t,v in [('Sin alertas',False,False),('Solo temperatura',True,False)]:
         hechos={'equipo':'Motor industrial A','alerta_temperatura':t,'alerta_vibracion':v,
@@ -95,7 +101,7 @@ def probar_nube(url,referencia_local,destino='evidencias_nube.json'):
         r.raise_for_status()
         obtenido=r.json()['recomendacion']
         registrar('P4. '+nombre,'RF-02; reglas N3',esperado,obtenido,obtenido==esperado)
-    print('P5 esperado: HTTP 422 sin recomendación en todos los casos inválidos.')
+    print('P5 esperado: HTTP 422 sin recomendaci�n en todos los casos inv�lidos.')
     negativas=deepcopy(solicitud['imagen']); negativas[0][0][0]=-.1
     superiores=deepcopy(solicitud['secuencia']); superiores[0][0]=1.1
     variantes=[{**solicitud,'imagen':[[[.5]]]},
@@ -106,15 +112,15 @@ def probar_nube(url,referencia_local,destino='evidencias_nube.json'):
     for entrada in variantes:
         r=cliente.post(url+'/predecir',json=entrada,timeout=180)
         invalidas.append({'http':r.status_code,'sin_recomendacion':'recomendacion' not in r.json()})
-    registrar('P5. Validación','RF-03','Cinco solicitudes rechazadas con HTTP 422',invalidas,
+    registrar('P5. Validaci�n','RF-03','Cinco solicitudes rechazadas con HTTP 422',invalidas,
               all(x['http']==422 and x['sin_recomendacion'] for x in invalidas))
     print('P6 esperado: tres respuestas iguales a la firma del resultado inicial.')
     repeticiones=[]
     for _ in range(3):
         r=cliente.post(url+'/predecir',json=solicitud,timeout=180); r.raise_for_status()
         repeticiones.append(firma(r.json())==firma(resultado))
-    registrar('P6. Consistencia','RNF-02','Tres resultados idénticos',repeticiones,all(repeticiones))
-    print('P7 esperado: cinco consultas HTTP 200; media caliente <= 5 segundos; registrar mínimo y máximo.')
+    registrar('P6. Consistencia','RNF-02','Tres resultados id�nticos',repeticiones,all(repeticiones))
+    print('P7 esperado: cinco consultas HTTP 200; media caliente <= 5 segundos; registrar m�nimo y m�ximo.')
     tiempos=[]
     for _ in range(5):
         inicio=perf_counter()
@@ -123,11 +129,11 @@ def probar_nube(url,referencia_local,destino='evidencias_nube.json'):
     resumen={'consultas':len(tiempos),'segundos':tiempos,'media':mean(tiempos),
              'minimo':min(tiempos),'maximo':max(tiempos),'objetivo_media_segundos':5.0,
              'primera_consulta_salud_segundos':primera_consulta,
-             'medicion':'Cliente HTTP en Colab; incluye comunicación por Internet. Cinco consultas tras las pruebas anteriores, con servicio caliente.'}
+             'medicion':'Cliente HTTP en Colab; incluye comunicaci�n por Internet. Cinco consultas tras las pruebas anteriores, con servicio caliente.'}
     registrar('P7. Tiempo de respuesta','RNF-03','Cinco consultas y media caliente <= 5 s',resumen,
               len(tiempos)==5 and mean(tiempos)<=5)
     evidencia={'fecha_utc':datetime.now(timezone.utc).isoformat(),'url':url,
-               'ambito':'Servicio público HTTPS consultado desde el cliente',
+               'ambito':'Servicio p�blico HTTPS consultado desde el cliente',
                'salud':salud,'tabla':filas,'latencia':resumen,'solicitud':solicitud,
                'resultado':resultado,'cumplidas':sum(f['Cumple'] for f in filas),'total':len(filas)}
     Path(destino).write_text(json.dumps(evidencia,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -143,3 +149,4 @@ if __name__=='__main__':
         probar_nube(args.url,ref)
     else:
         probar_local()
+
